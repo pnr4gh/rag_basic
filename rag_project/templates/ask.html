@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Ask Question</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="question" size="60" placeholder="Enter your question">
+    <button type="submit">Ask</button>
+</form>
+
+{% if answer %}
+<hr>
+<h3>Answer:</h3>
+<p>{{ answer }}</p>
+{% endif %}
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+{% endblock %}
