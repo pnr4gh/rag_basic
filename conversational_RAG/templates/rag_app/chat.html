@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+        Enterprise SOP Chat Assistant
+    </title>
+
+</head>
+
+<body>
+
+    <h2>
+        Enterprise SOP Assistant
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <br>
+
+        <label>
+            Ask Question
+        </label>
+
+        <br><br>
+
+        <input type="text"
+               name="query"
+               style="width:600px;"
+               required>
+
+        <br><br>
+
+        <label>
+            Department Filter
+        </label>
+
+        <br><br>
+
+        <select name="department">
+
+            <option value="">
+                All Departments
+            </option>
+
+            <option value="DevOps">
+                DevOps
+            </option>
+
+            <option value="HR">
+                HR
+            </option>
+
+            <option value="Finance">
+                Finance
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+
+            Ask Assistant
+
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h3>
+        Conversation
+    </h3>
+
+    {% for msg in messages %}
+
+        <div style="margin-bottom:20px;">
+
+            <b>
+                {{ msg.role }}
+            </b>
+
+            <br><br>
+
+            <div>
+
+                {{ msg.content|linebreaks }}
+
+            </div>
+
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+</body>
+
+</html>

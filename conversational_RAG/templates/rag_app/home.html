@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+        Enterprise SOP Assistant
+    </title>
+
+</head>
+
+<body>
+
+    <h2>
+        Upload Enterprise Document
+    </h2>
+
+    {% if message %}
+
+        <p>
+            {{ message }}
+        </p>
+
+    {% endif %}
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <br>
+
+        <label>
+            Select PDF
+        </label>
+
+        <br><br>
+
+        <input type="file"
+               name="pdf"
+               required>
+
+        <br><br>
+
+        <label>
+            Department
+        </label>
+
+        <br><br>
+
+        <select name="department">
+
+            <option value="DevOps">
+                DevOps
+            </option>
+
+            <option value="HR">
+                HR
+            </option>
+
+            <option value="Finance">
+                Finance
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <label>
+            Document Type
+        </label>
+
+        <br><br>
+
+        <select name="document_type">
+
+            <option value="SOP">
+                SOP
+            </option>
+
+            <option value="Policy">
+                Policy
+            </option>
+
+            <option value="Manual">
+                Manual
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+
+            Upload PDF
+
+        </button>
+
+    </form>
+
+    <br><br>
+
+    <a href="/chat/">
+
+        Go To Chat Assistant
+
+    </a>
+
+</body>
+
+</html>
